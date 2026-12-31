@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77540afc213f4014190e085072b83fc8, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: 
+  Levels:
+  - {fileID: 11400000, guid: 61b3905f4cd456c4c855e89d651abc33, type: 2}
+  - {fileID: 11400000, guid: 022420de28c14184795f73d3cdf65cdc, type: 2}
+  - {fileID: 11400000, guid: d4b68f482245daf4a8f83388c6b6cf15, type: 2}
+  - {fileID: 11400000, guid: 1a89e353deff75d4db0ceaf81a1ab290, type: 2}
+  - {fileID: 11400000, guid: d6c54f0f5b32e974281549e6b3fc6285, type: 2}
+  - {fileID: 11400000, guid: 5b6033cf5995df144a2357d8380477e5, type: 2}
+  - {fileID: 11400000, guid: a94484433cdbb4a4c87e9510604da650, type: 2}
+  - {fileID: 11400000, guid: b2c549696a42f4914888cdfd90891dd4, type: 2}
+  - {fileID: 11400000, guid: 8138a76c5beae445a99338955cedcbee, type: 2}
+  - {fileID: 11400000, guid: c67eb9464ebb04267be186924bc7c75c, type: 2}
+  - {fileID: 11400000, guid: ecce7e4cf95ac401d8266c36816ba9d3, type: 2}
+  - {fileID: 11400000, guid: b1dc718867ae6435f867053612c416d0, type: 2}
+  - {fileID: 11400000, guid: 2c87834da5c1b41b6a0687d226ac8ef9, type: 2}
+  - {fileID: 11400000, guid: 7ca14a1938ccc440689ae9c847f4d5bd, type: 2}
+  - {fileID: 11400000, guid: cc83b6841e3f445be9afb8208311bc42, type: 2}
+  - {fileID: 11400000, guid: 180f1d3e6e5fe4f9bac1002901b09613, type: 2}
+  - {fileID: 11400000, guid: c9db74d9224b647b3b117b83fd763124, type: 2}
+  - {fileID: 11400000, guid: eb284fe430dec420aa24fc6fba4a8174, type: 2}
+  - {fileID: 11400000, guid: d99c2c1ab032b485d8fcd511651db6a5, type: 2}
+  - {fileID: 11400000, guid: 3507c55c8b5d94ad28184e8708cc4c43, type: 2}
+  - {fileID: 11400000, guid: 74a1a663758044a6e8921a2373103fb8, type: 2}
+  - {fileID: 11400000, guid: 8a20ce618b5aa4c028318d609be1714b, type: 2}
+  - {fileID: 11400000, guid: 25fc7574a90c24d529109fa07aa92973, type: 2}
+  - {fileID: 11400000, guid: 4a3257a0ba220453aa7218b31d941924, type: 2}
+  - {fileID: 11400000, guid: 815e17cb7950b444094e0870d67d4eca, type: 2}
+  - {fileID: 11400000, guid: 05cc9bd72eb97453fb4340099fdd9c79, type: 2}
+  - {fileID: 11400000, guid: 090e6913ea8b9418d98cff7a37b4fd3a, type: 2}
+  - {fileID: 11400000, guid: 13601b08569ae4617a0f892ebff45b26, type: 2}
+  - {fileID: 11400000, guid: 0bb35cfb849b549d09bbf367d92217dd, type: 2}
+  - {fileID: 11400000, guid: 35516cd2b0585485098ebc284226a5e7, type: 2}
+  Lessons:
+  - Level: 1
+    Picture: {fileID: 0}
+    Title: 
+    Text: 
+    Tips:
+    - Tap a duck with open eyes
+    - Find two more of the same color
+    - One more makes three!
+  - Level: 3
+    Picture: {fileID: 21300000, guid: 48b1e53bb8ace49d09dbaaf49b9fae7d, type: 3}
+    Title: Undo
+    Text: Takes back your last tap. Three for you!
+    Tips: []
+  - Level: 6
+    Picture: {fileID: 21300000, guid: cce74faf5350c4f418a1eaab8acf2bfb, type: 3}
+    Title: Foam
+    Text: The foam comes off when a duck next to it swims away.
+    Tips: []
+  - Level: 8
+    Picture: {fileID: 21300000, guid: e2fd5f1b4faff40ce8ec827cdbb5d256, type: 3}
+    Title: Shuffle
+    Text: Gives the ducks in the tub new places. Three for you!
+    Tips: []
+  - Level: 11
+    Picture: {fileID: 21300000, guid: 965a4f8d05f2d43d0b2a4aee920ae969, type: 3}
+    Title: Bucket
+    Text: It pours the next duck when the place in front of it is free.
+    Tips: []
+  - Level: 13
+    Picture: {fileID: 21300000, guid: 0f159b109e64a42d68ce52a30c01a3ce, type: 3}
+    Title: Net
+    Text: Catches three ducks of one color. Three for you!
+    Tips: []
+  - Level: 16
+    Picture: {fileID: 21300000, guid: f3b541888b96e4665bdf3ca2b6247d84, type: 3}
+    Title: Ice
+    Text: The ice melts a little with every match.
+    Tips: []
+  SwimSpeed: 15
+  LeapDuration: 0.3
+  LeapHeight: 1.1
+  WakeDelay: 0.05
+  GreetDelay: 0.3
+  CrouchDuration: 0.1
+  GatherDuration: 0.2
+  GatherHeight: 1.25
+  NetDuration: 0.42
+  SqueezeDuration: 0.07
+  CloseDelay: 0.16
+  TraySpring: 420
+  TrayDamping: 24
+  Helpers:
+  - Level: 3
+    Picture: {fileID: 21300000, guid: 48b1e53bb8ace49d09dbaaf49b9fae7d, type: 3}
+    Text: Takes back your last tap.
+  - Level: 8
+    Picture: {fileID: 21300000, guid: e2fd5f1b4faff40ce8ec827cdbb5d256, type: 3}
+    Text: Gives the ducks in the tub new places.
+  - Level: 13
+    Picture: {fileID: 21300000, guid: 0f159b109e64a42d68ce52a30c01a3ce, type: 3}
+    Text: Catches three ducks of one color.
+  HelpersAtStart: 3
+  HelpersPerPack: 3
+  PackPrice: 120
+  RescuePrice: 100
+  CoinsAtStart: 100
+  CoinsPerWin: 30
+  HintDelay: 7

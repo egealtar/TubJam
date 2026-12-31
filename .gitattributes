@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cs diff=csharp
+*.png binary
+*.jpg binary
+*.wav binary
+*.fbx binary
+*.ttf binary
+*.dll binary
+Assets/Plugins/** linguist-vendored
+"Assets/TextMesh Pro/**" linguist-vendored

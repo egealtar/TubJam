@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97fdffcbb020947249988e9a6c26558d, type: 3}
+  m_Name: ColorPalette
+  m_EditorClassIdentifier: 
+  ducks:
+  - Mesh: {fileID: -2856109833243976192, guid: e243478181e9340b4a05096376fd19b1, type: 3}
+    Splash: {r: 1, g: 0.8666667, b: 0.23529412, a: 1}
+  - Mesh: {fileID: 693317062520888682, guid: 8a8df9a8e85744fcf814f5b7e601cdc5, type: 3}
+    Splash: {r: 1, g: 0.27058825, b: 0.34117648, a: 1}
+  - Mesh: {fileID: -4965477875195118564, guid: 154ed4ad25a594b32bacbc647af104ba, type: 3}
+    Splash: {r: 0.30588236, g: 0.5764706, b: 1, a: 1}
+  - Mesh: {fileID: 907356116250742475, guid: 29fa2afbebae24ae791a31b05380c736, type: 3}
+    Splash: {r: 0.30980393, g: 0.8784314, b: 0.4, a: 1}
+  - Mesh: {fileID: 7723304921251520205, guid: bdde6fbaded1a441390c2c1f8747d1a8, type: 3}
+    Splash: {r: 0.6862745, g: 0.4, b: 1, a: 1}
+  - Mesh: {fileID: 1549234799998937702, guid: 91f8d371fc78d418a90df9ca97bb1499, type: 3}
+    Splash: {r: 1, g: 0.68235296, b: 0.2509804, a: 1}
+  - Mesh: {fileID: 3373567803411988412, guid: 3729a810caab84ea48aa561b5af2fbbb, type: 3}
+    Splash: {r: 1, g: 0.49019608, b: 0.74509805, a: 1}
+  foamDuck: {fileID: -7569092156611104183, guid: 21a484e68ec01453cbca6a30e4a567eb, type: 3}

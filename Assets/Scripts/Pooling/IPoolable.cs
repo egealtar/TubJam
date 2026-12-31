@@ -1,0 +1,8 @@
+namespace Ducks.Pooling
+{
+    public interface IPoolable
+    {
+        void OnSpawned();
+        void OnDespawned();
+    }
+}

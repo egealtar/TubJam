@@ -1,0 +1,19 @@
+{
+    "name": "Ducks.Editor",
+    "rootNamespace": "Ducks.EditorTools",
+    "references": [
+        "Ducks",
+        "Ducks.Rules"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
