@@ -15,7 +15,7 @@ namespace Ducks.Audio
         IceBreak = 7,
         Pour = 8,
         Wake = 9,
-        Star = 10,
+        Collect = 10,
         Shuffle = 11,
         Net = 12,
         Undo = 13,
@@ -24,7 +24,9 @@ namespace Ducks.Audio
         Coin = 16,
         Win = 17,
         Lose = 18,
-        Squeak = 19
+        Squeak = 19,
+        Alarm = 20,
+        Drip = 21
     }
 
     public class SoundPlayer : MonoBehaviour

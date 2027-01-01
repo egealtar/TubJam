@@ -8,7 +8,7 @@ namespace Ducks.Gameplay
     [RequireComponent(typeof(ParticleSystem))]
     public class PooledVfx : MonoBehaviour, IPoolable
     {
-        [Tooltip("The parts that take the color of the duck.")]
+        [Tooltip("Systems that are tinted with the color of the duck.")]
         [SerializeField] private ParticleSystem[] tinted;
 
         private ParticleSystem _particles;

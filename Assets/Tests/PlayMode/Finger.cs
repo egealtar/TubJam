@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 
 namespace Ducks.PlayTests
 {
-    /// <summary>Touches the screen like a player: only what lies on top at that point feels it.</summary>
+    /// <summary>Simulates touches with raycasts, so a covered object is never hit.</summary>
     public class Finger
     {
         private static readonly List<RaycastResult> Hits = new List<RaycastResult>();

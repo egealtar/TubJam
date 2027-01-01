@@ -26,7 +26,7 @@ namespace Ducks.Save
             return new SaveData { Coins = config.CoinsAtStart, Helpers = new[] { start, start, start } };
         }
 
-        // A file from another version or with odd numbers must not break the game.
+        // A file from another version or with invalid values must not break the game.
         public void Repair(GameConfig config)
         {
             SaveData fresh = Fresh(config);

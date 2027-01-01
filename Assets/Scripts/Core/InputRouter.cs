@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 namespace Ducks.Core
 {
-    /// <summary>Lies behind all buttons, so a finger on a button never taps the tub.</summary>
+    /// <summary>Receives the taps that no button has handled.</summary>
     public class InputRouter : Blocker, IPointerDownHandler
     {
         public event Action<Vector2> Pressed;

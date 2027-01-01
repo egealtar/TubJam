@@ -3,7 +3,7 @@ Shader "Ducks/Picture"
     Properties
     {
         [NoScaleOffset] _MainTex ("Picture", 2D) = "white" {}
-        _Color ("Colour", Color) = (1, 1, 1, 1)
+        _Color ("Color", Color) = (1, 1, 1, 1)
         [Enum(Normal, 10, Light, 1)] _Blend ("Blend", Float) = 10
         [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("Hidden behind things", Float) = 4
     }

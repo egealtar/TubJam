@@ -18,7 +18,7 @@ namespace Ducks.Rules
         public readonly List<Duck> Match = new List<Duck>(MatchResolver.MatchSize);
     }
 
-    /// <summary>Every rule of one level. A tap is settled at once, the views only play what happened.</summary>
+    /// <summary>All rules of a level. Moves are resolved at once, the views animate the result.</summary>
     public class Round
     {
         public const int TraySize = 7;

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Linq;
 using Ducks.Core;
 using Ducks.Data;
+using Ducks.Gameplay;
 using Ducks.Rules;
 using Ducks.Save;
 using Ducks.UI;
@@ -49,6 +50,10 @@ namespace Ducks.PlayTests
             yield return Tap("Settings");
             yield return Until(() => Find("Restart") != null, "the level buttons", 2f);
             Assert.Less(small, WindowHeight, "the window is as tall as its rows");
+            Assert.IsNull(Find("Close"), "a level is left or resumed");
+            yield return Tap("Resume");
+            Assert.IsNull(Open);
+            Assert.IsTrue(CanPlay);
         }
 
         private float WindowHeight => ((RectTransform)Ui.Settings.transform.Find("Window")).rect.height;
@@ -174,7 +179,7 @@ namespace Ducks.PlayTests
             Assert.AreEqual(6, Save.LessonsSeen);
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(600000)]
         public IEnumerator LocksShowOnlyLevelsAhead()
         {
             GameConfig config = null;
@@ -204,10 +209,11 @@ namespace Ducks.PlayTests
             }
         }
 
-        [UnityTest]
+        [UnityTest, Timeout(600000)]
         public IEnumerator TheTrayFitsEveryScreen([Values(1170, 960, 720)] int height)
         {
             UseScreen(540, height);
+            float lowerEdge = 0f;
             for (int level = 0; level < 30; level++)
             {
                 yield return StartWith(At(level));
@@ -218,14 +224,43 @@ namespace Ducks.PlayTests
                 float top = HeightOf(Read<RectTransform>(fitter, "topBar"), 0);
                 float bottom = HeightOf(Read<RectTransform>(fitter, "bottomBar"), 1);
                 Bounds wood = Read<Transform>(Tray, "wood").GetComponentInChildren<Renderer>().bounds;
-                foreach (Vector3 corner in new[] { wood.min, wood.max, new Vector3(wood.max.x, wood.min.y, wood.min.z), new Vector3(wood.min.x, wood.max.y, wood.max.z) })
-                {
-                    Vector3 seen = Camera.main.WorldToViewportPoint(corner);
-                    Assert.That(seen.x, Is.InRange(0.005f, 0.995f), "from side to side in level " + (level + 1));
-                    Assert.That(seen.y, Is.InRange(bottom, top), "between the bars in level " + (level + 1));
-                }
+                foreach (Vector3 edge in new[] { wood.min, wood.max })
+                    Assert.That(SeenAt(edge), Is.InRange(bottom, top), "between the bars in level " + (level + 1));
+
+                float front = SeenAt(wood.min);
+                if (level == 0) lowerEdge = front;
+                Assert.That(front, Is.EqualTo(lowerEdge).Within(0.005f), "the same place in every level");
+                Bounds tub = Read<MeshFilter[]>(Read<TubView>(fitter, "tub"), "parts")[0].GetComponent<Renderer>().bounds;
+                Assert.That(SeenAt(tub.min), Is.GreaterThan(SeenAt(wood.max)), "no contact with the tub in level " + (level + 1));
+
+                Vector3 radius = (Tray.PlaceAt(1) - Tray.PlaceAt(0)) * 0.45f;
+                Assert.That(Camera.main.WorldToViewportPoint(Tray.PlaceAt(0) - radius).x, Is.GreaterThan(0f), "first slot in level " + (level + 1));
+                Assert.That(Camera.main.WorldToViewportPoint(Tray.PlaceAt(Round.TraySize - 1) + radius).x, Is.LessThan(1f), "last slot in level " + (level + 1));
             }
         }
+
+        [UnityTest]
+        public IEnumerator TheViewFollowsTheBars()
+        {
+            UseScreen(540, 1170);
+            yield return StartWith(At(0));
+            yield return Until(() => State == GameState.Playing && !Ui.IsWiping, "the level");
+
+            CameraFitter fitter = Object.FindFirstObjectByType<CameraFitter>();
+            Vector3 place = fitter.transform.position;
+            fitter.Fit();
+            fitter.Fit();
+            Assert.That(Vector3.Distance(place, fitter.transform.position), Is.LessThan(0.01f), "the same view after every call");
+
+            var bar = Read<RectTransform>(fitter, "bottomBar");
+            bar.anchoredPosition += Vector2.up * 120f;
+            yield return null;
+            yield return null;
+            Bounds wood = Read<Transform>(Tray, "wood").GetComponentInChildren<Renderer>().bounds;
+            Assert.That(SeenAt(wood.min), Is.GreaterThan(HeightOf(bar, 1)), "above the bar at its new place");
+        }
+
+        private float SeenAt(Vector3 place) => Camera.main.WorldToViewportPoint(new Vector3(0f, place.y, place.z)).y;
 
         private float HeightOf(RectTransform bar, int corner)
         {

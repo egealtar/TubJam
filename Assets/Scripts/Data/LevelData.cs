@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Ducks.Data
 {
-    /// <summary>Unity cannot save 2D arrays, so the grid is flat: index = y * Width + x.</summary>
+    /// <summary>Unity does not serialize 2D arrays, so the grid is flat: index = y * Width + x.</summary>
     [CreateAssetMenu(fileName = "Level_", menuName = "Ducks/Level", order = 0)]
     public class LevelData : ScriptableObject
     {

@@ -15,12 +15,12 @@ namespace Ducks.Gameplay
         Closed = 2,
         Happy = 3,
         Sad = 4,
-        Wow = 5,
+        Worried = 5,
         Squeezed = 6,
         Wink = 7
     }
 
-    /// <summary>One routine moves the duck and another one its body, so two movements never fight over one transform.</summary>
+    /// <summary>One coroutine moves the duck, another one animates its body.</summary>
     public class DuckView : MonoBehaviour, IPoolable
     {
         private const float RoundCorner = 0.35f;
@@ -38,7 +38,7 @@ namespace Ducks.Gameplay
         [SerializeField] private GameConfig config;
         [SerializeField] private DuckMotions motions;
         [SerializeField] private ColorPalette palette;
-        [Tooltip("Turns to where the duck swims. The body below it hops and squashes.")]
+        [Tooltip("Rotated towards the swim direction. Hops and squashes are applied to the body below it.")]
         [SerializeField] private Transform heading;
         [SerializeField] private Transform body;
         [SerializeField] private MeshFilter shape;
@@ -77,7 +77,6 @@ namespace Ducks.Gameplay
             _idleTurn = Random.Range(-MaxIdleTurn, MaxIdleTurn);
             _slideSpeed = 0f;
             _moving = null;
-            _acting = null;
             Matched = false;
             Rest();
         }
@@ -136,8 +135,13 @@ namespace Ducks.Gameplay
 
         public void Greet(float delay) => Act(GreetRoutine(delay));
         public void Refuse() => Act(PlayWith(Face.Squeezed, motions.Refuse));
-        public void ShowHint() => Act(PlayWith(Face.Wink, motions.Hint));
         public void Squash() => Perform(motions.Land);
+
+        public void ShowHint()
+        {
+            ring.Play();
+            Act(PlayWith(Face.Wink, motions.Hint));
+        }
 
         public void Squeeze()
         {
@@ -145,10 +149,15 @@ namespace Ducks.Gameplay
             Perform(motions.Squeeze);
         }
 
-        public void Sob()
+        public void ShowSad()
         {
             SetFace(Face.Sad);
-            Perform(motions.Sob);
+            Perform(motions.Sad);
+        }
+
+        public void Shiver()
+        {
+            if (_acting == null) Perform(motions.Shiver);
         }
 
         public void SetFace(Face face) => SetState(face, _state.y, _state.z);
@@ -167,22 +176,22 @@ namespace Ducks.Gameplay
             Move(SwimRoutine(tray));
         }
 
-        // The target may still move, so it is asked every frame.
-        public void FlyTo(System.Func<Vector3> target, float height, float duration, Quaternion turn, System.Action landed)
+        // The target can move while the duck is in the air, so it is read every frame.
+        public void FlyTo(System.Func<Vector3> target, float size, float height, float duration, Quaternion turn, System.Action landed)
         {
             InTray = false;
             onWater.SetActive(false);
             onWood.SetActive(false);
             _state.w = 0f;
             SetState((Face)_state.x, 1f);
-            Move(FlyRoutine(target, height, duration, turn, landed));
+            Move(FlyRoutine(target, size, height, duration, turn, landed));
             Perform(motions.Leap);
         }
 
         public void HopTo(Vector3 place, System.Action landed)
         {
             float far = 1f + Vector3.Distance(transform.position, place) * FarHop;
-            FlyTo(() => place, config.LeapHeight * far, config.LeapDuration * far, Quaternion.Euler(0f, _idleTurn, 0f), () =>
+            FlyTo(() => place, 1f, config.LeapHeight * far, config.LeapDuration * far, Quaternion.Euler(0f, _idleTurn, 0f), () =>
             {
                 landed();
                 ring.Play();
@@ -194,10 +203,11 @@ namespace Ducks.Gameplay
         {
             float way = place.x - transform.position.x;
             bool resting = Mathf.Abs(way) < 0.001f && Mathf.Abs(_slideSpeed) < 0.01f;
-            if (resting && Mathf.Approximately(place.y, transform.position.y)) return;
+            place.x = transform.position.x;
+            if (resting && place == transform.position) return;
 
             _slideSpeed += (way * config.TraySpring - _slideSpeed * config.TrayDamping) * Time.deltaTime;
-            place.x = transform.position.x + _slideSpeed * Time.deltaTime;
+            place.x += _slideSpeed * Time.deltaTime;
             transform.position = place;
             heading.localRotation = Quaternion.Euler(0f, 0f, Mathf.Clamp(-_slideSpeed * LeanPerSpeed, -MaxLean, MaxLean));
         }
@@ -256,7 +266,7 @@ namespace Ducks.Gameplay
             wake.Stop();
 
             while (!tray.HasRoomFor(this)) yield return null;
-            FlyTo(() => tray.PlaceOf(this), config.LeapHeight, config.LeapDuration, Quaternion.identity, () => Arrive(tray));
+            FlyTo(() => tray.PlaceOf(this), config.TrayDuckSize, config.LeapHeight, config.LeapDuration, Quaternion.identity, () => Arrive(tray));
         }
 
         private void Arrive(SlotController tray)
@@ -266,19 +276,22 @@ namespace Ducks.Gameplay
             tray.OnLanded(this);
         }
 
-        private IEnumerator FlyRoutine(System.Func<Vector3> target, float height, float duration, Quaternion turn, System.Action landed)
+        private IEnumerator FlyRoutine(System.Func<Vector3> target, float size, float height, float duration, Quaternion turn, System.Action landed)
         {
             Vector3 from = transform.position;
+            float fromSize = transform.localScale.x;
             Quaternion fromTurn = heading.localRotation;
             for (float time = 0f; time < duration; time += Time.deltaTime)
             {
                 float t = time / duration;
                 Vector3 arc = Vector3.up * (4f * height * t * (1f - t));
                 transform.position = Vector3.Lerp(from, target(), t) + arc;
+                transform.localScale = Vector3.one * Mathf.Lerp(fromSize, size, t);
                 heading.localRotation = Quaternion.Slerp(fromTurn, turn, t);
                 yield return null;
             }
             transform.position = target();
+            transform.localScale = Vector3.one * size;
             heading.localRotation = turn;
             _moving = null;
             landed?.Invoke();
@@ -311,6 +324,7 @@ namespace Ducks.Gameplay
 
         private void Rest()
         {
+            _acting = null;
             body.localPosition = Vector3.zero;
             body.localRotation = Quaternion.identity;
             body.localScale = Vector3.one;
@@ -351,6 +365,7 @@ namespace Ducks.Gameplay
             InTray = tray;
             onWater.SetActive(!tray);
             onWood.SetActive(tray);
+            transform.localScale = Vector3.one * (tray ? config.TrayDuckSize : 1f);
             _state.w = tray ? 0f : 1f;
         }
 

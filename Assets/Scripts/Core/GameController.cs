@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Ducks.Core
 {
-    /// <summary>Wires the game together. Every part reports back with events and never looks for another one.</summary>
+    /// <summary>Connects the systems of the game. They report back through events and do not know each other.</summary>
     public class GameController : MonoBehaviour
     {
         private const int FrameRate = 60;
@@ -28,7 +28,7 @@ namespace Ducks.Core
         [SerializeField] private HelperController helpers;
         [SerializeField] private Guide guide;
         [SerializeField] private Feedback feedback;
-        [Tooltip("The bathroom with the tub. The home screen has a picture of its own.")]
+        [Tooltip("Root of the 3D scene. Off while the home screen is open.")]
         [SerializeField] private GameObject world;
 
         private readonly GameStateMachine _state = new GameStateMachine();
@@ -194,8 +194,13 @@ namespace Ducks.Core
         private void OnPressed(Vector2 position)
         {
             if (!_state.IsPlaying || ui.HasPopup || ui.IsWiping) return;
-            int cell = board.CellAt(gameCamera.ScreenPointToRay(position));
-            if (cell < 0) return;
+            Ray ray = gameCamera.ScreenPointToRay(position);
+            int cell = board.CellAt(ray);
+            if (cell < 0)
+            {
+                board.TouchWater(ray);
+                return;
+            }
             if (!_round.CanTap(cell))
             {
                 board.Refuse(cell);
@@ -237,10 +242,10 @@ namespace Ducks.Core
             Save();
 
             while (!board.IsCalm || !ui.Hud.Progress.IsCalm) yield return null;
-            effects.Play(Effect.Win, tray.transform.position);
+            effects.Play(Effect.Win, board.Middle);
             yield return new WaitForSeconds(WinPause);
             bool last = _level == config.Levels.Length - 1;
-            ui.Win.Fill("Level " + (_level + 1), last ? "Every duck is clean!" : "Squeaky clean!");
+            ui.Win.Fill(last ? "Every duck is clean!" : "Squeaky clean!", "Level " + (_level + 1));
             ui.Open(ui.Win);
             ui.Win.ShowCoins(before, _save.Coins);
         }
@@ -248,10 +253,10 @@ namespace Ducks.Core
         private IEnumerator LoseRoutine()
         {
             while (!board.IsCalm) yield return null;
-            board.Sob();
+            board.ShowLoss();
             yield return new WaitForSeconds(LosePause);
             string title = _round.Result == Result.TrayFull ? "The tray is full" : "No duck can swim";
-            ui.Lose.Fill(title, "Three ducks go back and the others change places.");
+            ui.Lose.Fill(title, "Continue: three ducks go back to the tub and the rest are shuffled.");
             ui.Lose.SetMain(config.RescuePrice.ToString(), _save.Coins >= config.RescuePrice);
             ui.Open(ui.Lose);
             ui.Lose.ShowCoins(_save.Coins, _save.Coins);

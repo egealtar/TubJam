@@ -3,7 +3,7 @@ Shader "Ducks/Surface"
     Properties
     {
         [NoScaleOffset] _Waves ("Waves", 2D) = "gray" {}
-        _Tint ("Water colour", Color) = (0.35, 0.85, 0.95, 0.35)
+        _Tint ("Water color", Color) = (0.35, 0.85, 0.95, 0.35)
         _Shine ("Shine", Color) = (1, 1, 1, 0.55)
         _Speed ("Speed", Float) = 0.03
         _Size ("Width, depth, corner", Vector) = (7, 10, 1, 0)

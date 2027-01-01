@@ -7,18 +7,19 @@ namespace Ducks.UI
     public class HomeDuck : MonoBehaviour, IPointerDownHandler
     {
         private const float RockSpeed = 1.6f;
-        private const float RockHeight = 5f;
+        private const float RockHeight = 4f;
         private const float RockTurn = 1.8f;
-        private const float HopTime = 0.5f;
-        private const float HopHeight = 60f;
-        private const float HopSquash = 0.10f;
+        private const float DipTime = 1.4f;
+        private const float DipDepth = 20f;
+        private const float DipTurn = 6f;
+        private const float DipSwings = 3f;
 
-        [Tooltip("So that the ducks do not rock in step.")]
+        [Tooltip("Phase offset, so the ducks do not bob in sync.")]
         [SerializeField] private float phase;
 
         private RectTransform _rect;
         private Vector2 _place;
-        private float _hop = 1f;
+        private float _dip = 1f;
 
         public event Action Tapped;
 
@@ -30,20 +31,18 @@ namespace Ducks.UI
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            _hop = 0f;
+            _dip = 0f;
             Tapped?.Invoke();
         }
 
         private void Update()
         {
-            _hop = Mathf.Min(1f, _hop + Time.deltaTime / HopTime);
+            _dip = Mathf.Min(1f, _dip + Time.deltaTime / DipTime);
+            float swing = Mathf.Sin(_dip * Mathf.PI * 2f * DipSwings) * (1f - _dip) * (1f - _dip);
             float rock = Time.time * RockSpeed + phase;
-            float air = Mathf.Sin(_hop * Mathf.PI);
-            float squash = Mathf.Sin(_hop * Mathf.PI * 3f) * (1f - _hop) * HopSquash;
 
-            _rect.anchoredPosition = _place + Vector2.up * (Mathf.Sin(rock) * RockHeight + air * HopHeight);
-            _rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Cos(rock * 0.7f) * RockTurn);
-            _rect.localScale = new Vector3(1f + squash, 1f - squash, 1f);
+            _rect.anchoredPosition = _place + Vector2.up * (Mathf.Sin(rock) * RockHeight - swing * DipDepth);
+            _rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Cos(rock * 0.7f) * RockTurn + swing * DipTurn);
         }
     }
 }

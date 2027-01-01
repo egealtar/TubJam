@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Ducks.Save
 {
-    /// <summary>Writes a new file and swaps it in, so there is always one whole file.</summary>
+    /// <summary>Writes to a temporary file and swaps it in, so a crash never leaves half a save.</summary>
     public class SaveSystem
     {
         private const string FileName = "save.json";

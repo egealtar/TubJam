@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99668800a7171134c95686da4d3bdd78, type: 3}
   m_Name: Level_27
   m_EditorClassIdentifier: 
-  width: 7
-  height: 6
+  width: 6
+  height: 7
   cells:
   - Kind: 1
     Color: 6
@@ -21,12 +21,12 @@ MonoBehaviour:
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 6
+    Color: 2
     Foam: 0
     Ice: 0
     Queue: 
-  - Kind: 1
-    Color: 5
+  - Kind: 2
+    Color: 0
     Foam: 0
     Ice: 0
     Queue: 
@@ -41,17 +41,12 @@ MonoBehaviour:
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 4
+    Color: 1
     Foam: 0
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 4
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 6
+    Color: 1
     Foam: 0
     Ice: 0
     Queue: 
@@ -59,9 +54,9 @@ MonoBehaviour:
     Color: 0
     Foam: 0
     Ice: 0
-    Queue: 06000000010000000100000004000000
-  - Kind: 1
-    Color: 2
+    Queue: 01000000060000000600000006000000
+  - Kind: 2
+    Color: 0
     Foam: 0
     Ice: 0
     Queue: 
@@ -70,33 +65,28 @@ MonoBehaviour:
     Foam: 0
     Ice: 0
     Queue: 
-  - Kind: 1
-    Color: 2
-    Foam: 0
-    Ice: 0
-    Queue: 
   - Kind: 3
     Color: 0
     Foam: 0
     Ice: 0
-    Queue: 00000000000000000300000005000000
+    Queue: 05000000050000000500000003000000
   - Kind: 1
-    Color: 5
+    Color: 3
     Foam: 0
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 5
+    Color: 3
     Foam: 0
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 5
+    Color: 3
     Foam: 0
     Ice: 0
     Queue: 
-  - Kind: 1
-    Color: 5
+  - Kind: 2
+    Color: 0
     Foam: 0
     Ice: 0
     Queue: 
@@ -111,12 +101,7 @@ MonoBehaviour:
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 6
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 0
+    Color: 3
     Foam: 0
     Ice: 0
     Queue: 
@@ -130,7 +115,7 @@ MonoBehaviour:
     Foam: 1
     Ice: 0
     Queue: 
-  - Kind: 1
+  - Kind: 2
     Color: 0
     Foam: 0
     Ice: 0
@@ -141,72 +126,42 @@ MonoBehaviour:
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 3
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 3
+    Color: 2
     Foam: 1
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 1
+    Color: 2
     Foam: 0
     Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 1
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 1
-    Foam: 0
-    Ice: 2
     Queue: 
   - Kind: 1
     Color: 2
     Foam: 0
     Ice: 0
     Queue: 
-  - Kind: 0
+  - Kind: 1
+    Color: 2
+    Foam: 0
+    Ice: 2
+    Queue: 
+  - Kind: 2
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 2
     Color: 0
     Foam: 0
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 4
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 4
+    Color: 2
     Foam: 0
     Ice: 2
     Queue: 
   - Kind: 1
-    Color: 2
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 2
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 2
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 4
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 0
-    Color: 0
+    Color: 6
     Foam: 0
     Ice: 0
     Queue: 
@@ -216,12 +171,57 @@ MonoBehaviour:
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 3
+    Color: 4
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 0
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 0
+    Color: 0
     Foam: 0
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 3
+    Color: 1
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 1
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 4
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 4
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 0
     Foam: 0
     Ice: 0
     Queue: 

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Ducks.Rules
 {
-    /// <summary>Depth first search, best move first. The ducks that are gone decide everything else, so each set is tried once.</summary>
+    /// <summary>Depth first search, best move first. The set of removed ducks defines the state, so every set is visited once.</summary>
     public class Solver
     {
         private readonly HashSet<ulong> _seen = new HashSet<ulong>();
@@ -50,7 +50,7 @@ namespace Ducks.Rules
             return cells;
         }
 
-        // A random looking number per duck. Combined with XOR, a set of ducks is one number.
+        // Zobrist hashing: one number per duck, a set of ducks is their XOR.
         private static ulong Mark(int id)
         {
             ulong x = (ulong)(id + 1) * 0x9E3779B97F4A7C15UL;

@@ -16,12 +16,12 @@ namespace Ducks.UI
         private const float Spring = 220f;
         private const float Damping = 16f;
 
-        [Tooltip("Lies at the left end of its parent. As wide as the parent it is full, as wide as high it is empty.")]
+        [Tooltip("Anchored to the left. Its width goes from its own height to the width of the parent.")]
         [SerializeField] private RectTransform fill;
         [SerializeField] private RectTransform counter;
         [SerializeField] private TMP_Text count;
         [SerializeField] private ParticleSystem sparkle;
-        [SerializeField] private RectTransform[] stars;
+        [SerializeField] private RectTransform[] bubbles;
 
         private readonly Stack<RectTransform> _free = new Stack<RectTransform>();
         private float _filled;
@@ -29,18 +29,18 @@ namespace Ducks.UI
         private int _total;
         private int _left;
 
-        public event Action StarArrived;
+        public event Action BubbleArrived;
 
-        public bool IsCalm => _free.Count == stars.Length;
+        public bool IsCalm => _free.Count == bubbles.Length;
 
         public void Begin(int total, int left)
         {
             StopAllCoroutines();
             _free.Clear();
-            foreach (RectTransform star in stars)
+            foreach (RectTransform bubble in bubbles)
             {
-                star.gameObject.SetActive(false);
-                _free.Push(star);
+                bubble.gameObject.SetActive(false);
+                _free.Push(bubble);
             }
             _total = total;
             _speed = 0f;
@@ -73,25 +73,24 @@ namespace Ducks.UI
             fill.gameObject.SetActive(_filled > 0.001f);
         }
 
-        private IEnumerator FlyRoutine(RectTransform star, Vector3 from, int ducks)
+        private IEnumerator FlyRoutine(RectTransform bubble, Vector3 from, int ducks)
         {
-            star.position = from;
-            Vector2 start = star.anchoredPosition;
+            bubble.position = from;
+            Vector2 start = bubble.localPosition;
             Vector2 side = Vector2.right * (start.x < 0f ? -FlightCurve : FlightCurve);
-            star.gameObject.SetActive(true);
+            bubble.gameObject.SetActive(true);
             yield return Tweener.Run(FlightTime, Easing.InOutQuad, t =>
             {
-                Vector2 end = counter.anchoredPosition;
+                Vector2 end = counter.localPosition;
                 Vector2 middle = (start + end) / 2f + side;
-                star.anchoredPosition = Vector2.Lerp(Vector2.Lerp(start, middle, t), Vector2.Lerp(middle, end, t), t);
-                star.localScale = Vector3.one * Mathf.Lerp(1.25f, 0.6f, t) * Mathf.Min(1f, t * 8f);
-                star.localRotation = Quaternion.Euler(0f, 0f, -360f * t);
+                bubble.localPosition = Vector2.Lerp(Vector2.Lerp(start, middle, t), Vector2.Lerp(middle, end, t), t);
+                bubble.localScale = Vector3.one * Mathf.Lerp(1.25f, 0.6f, t) * Mathf.Min(1f, t * 8f);
             });
-            star.gameObject.SetActive(false);
-            _free.Push(star);
+            bubble.gameObject.SetActive(false);
+            _free.Push(bubble);
             SetLeft(_left - ducks);
             sparkle.Play();
-            StarArrived?.Invoke();
+            BubbleArrived?.Invoke();
             yield return Tweener.Run(BumpTime, Easing.Linear, t =>
                 counter.localScale = Vector3.one * (1f + BumpSize * Mathf.Sin(t * Mathf.PI)));
         }

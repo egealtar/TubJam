@@ -7,10 +7,10 @@ using UnityEngine;
 
 namespace Ducks.Gameplay
 {
-    /// <summary>Shows a round. Refresh compares the screen with the rules and plays the differences.</summary>
+    /// <summary>View of a round. Refresh compares the views with the rules and animates the differences.</summary>
     public class BoardController : MonoBehaviour
     {
-        private const float DuckDepth = -0.17f;
+        private const float DuckDepth = -0.16f;
         private const float TapHeight = 0.30f;
         private const float TapReach = 0.62f;
         private const int DucksPrewarm = 60;
@@ -36,7 +36,9 @@ namespace Ducks.Gameplay
         public event Action Refused;
         public event Action DuckWoke;
         public event Action DuckPoured;
+        public event Action Lost;
 
+        public Vector3 Middle => tub.Middle;
         public bool IsCalm
         {
             get
@@ -105,7 +107,8 @@ namespace Ducks.Gameplay
             float reach = TapReach * TapReach;
             for (int i = 0; i < _round.Board.Cells.Length; i++)
             {
-                if (_round.Board.Cells[i].Kind != CellKind.Duck) continue;
+                CellKind kind = _round.Board.Cells[i].Kind;
+                if (kind != CellKind.Duck && kind != CellKind.Bucket) continue;
                 Vector3 way = PlaceOf(i) - point;
                 float distance = way.x * way.x + way.z * way.z;
                 if (distance >= reach) continue;
@@ -119,8 +122,15 @@ namespace Ducks.Gameplay
 
         public void Refuse(int cell)
         {
-            DuckAt(cell).Refuse();
+            if (_buckets.TryGetValue(cell, out BucketView bucket)) bucket.Kick();
+            else DuckAt(cell).Refuse();
             Refused?.Invoke();
+        }
+
+        public void TouchWater(Ray ray)
+        {
+            Vector3 point = ray.GetPoint(-ray.origin.y / ray.direction.y);
+            if (tub.HasWaterAt(point)) effects.Play(Effect.Ripple, point);
         }
 
         public void Play(Move move)
@@ -161,14 +171,13 @@ namespace Ducks.Gameplay
             }
         }
 
-        public void Sob()
+        public void ShowLoss()
         {
-            tray.Sob();
-            foreach (DuckView duck in _duckPool.Active)
-            {
-                if (!duck.InTray && _round.Result == Result.Stuck) duck.Sob();
-                if (duck.InTray || _round.Result == Result.Stuck) effects.Play(Effect.Tears, duck.transform.position);
-            }
+            tray.ShowLoss();
+            if (_round.Result == Result.Stuck)
+                foreach (DuckView duck in _duckPool.Active)
+                    if (!duck.InTray) duck.ShowSad();
+            Lost?.Invoke();
         }
 
         public void Restore()
@@ -231,7 +240,7 @@ namespace Ducks.Gameplay
             DuckPoured?.Invoke();
         }
 
-        // The rules may have moved on while the duck was in the air, so they are asked again.
+        // The round may have changed while the duck was in the air.
         private void HopTo(DuckView duck, int index)
         {
             duck.HopTo(PlaceOf(index), () =>

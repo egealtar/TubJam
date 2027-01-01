@@ -13,8 +13,8 @@ namespace Ducks.Gameplay
         IceBreak = 4,
         Bubbles = 5,
         Win = 6,
-        Tears = 7,
-        Net = 8
+        Net = 7,
+        Ripple = 8
     }
 
     public class VfxPool : MonoBehaviour

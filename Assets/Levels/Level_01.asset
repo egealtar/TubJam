@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level_01
   m_EditorClassIdentifier: 
   width: 5
-  height: 3
+  height: 4
   cells:
   - Kind: 0
     Color: 0
@@ -40,7 +40,17 @@ MonoBehaviour:
     Foam: 0
     Ice: 0
     Queue: 
-  - Kind: 0
+  - Kind: 1
+    Color: 1
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 2
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
     Color: 0
     Foam: 0
     Ice: 0
@@ -56,17 +66,32 @@ MonoBehaviour:
     Ice: 0
     Queue: 
   - Kind: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 1
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
     Color: 2
     Foam: 0
     Ice: 0
     Queue: 
-  - Kind: 0
+  - Kind: 1
+    Color: 1
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
     Color: 0
     Foam: 0
     Ice: 0
     Queue: 
-  - Kind: 0
-    Color: 0
+  - Kind: 1
+    Color: 2
     Foam: 0
     Ice: 0
     Queue: 
@@ -85,8 +110,8 @@ MonoBehaviour:
     Foam: 0
     Ice: 0
     Queue: 
-  - Kind: 0
-    Color: 0
+  - Kind: 1
+    Color: 2
     Foam: 0
     Ice: 0
     Queue: 

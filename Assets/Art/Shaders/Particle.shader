@@ -2,7 +2,7 @@ Shader "Ducks/Particle"
 {
     Properties
     {
-        [NoScaleOffset] _MainTex ("Pictures, colour already multiplied with alpha", 2D) = "white" {}
+        [NoScaleOffset] _MainTex ("Pictures, color already multiplied with alpha", 2D) = "white" {}
         [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest ("Hidden behind things", Float) = 8
     }
     SubShader

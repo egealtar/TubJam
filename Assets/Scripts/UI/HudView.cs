@@ -13,7 +13,7 @@ namespace Ducks.UI
         [SerializeField] private Button settingsButton;
         [Tooltip("In the order of Helper.")]
         [SerializeField] private HelperButton[] helpers;
-        [SerializeField] private GameObject helperMat;
+        [SerializeField] private GameObject helperRow;
 
         public event Action SettingsPressed;
         public event Action<Helper> HelperPressed;
@@ -28,7 +28,7 @@ namespace Ducks.UI
 
         public void ShowLevel(int number) => level.text = "Level " + number;
 
-        public void ShowMat(bool show) => helperMat.SetActive(show);
+        public void ShowHelpers(bool show) => helperRow.SetActive(show);
 
         public HelperButton Button(Helper helper) => helpers[(int)helper];
     }

@@ -5,7 +5,7 @@ Shader "Ducks/Toy"
         [NoScaleOffset] _Faces ("Drawn faces", 2D) = "black" {}
         [NoScaleOffset] _Light ("Light ball", 2D) = "white" {}
         [NoScaleOffset] _Gloss ("Gloss ball", 2D) = "black" {}
-        _Deep ("Colour in the shade", Range(0, 1.5)) = 0.8
+        _Deep ("Color in the shade", Range(0, 1.5)) = 0.8
         _Glow ("Light through the vinyl", Range(0, 1)) = 0.5
         _Shine ("Window shine", Range(0, 2)) = 0.9
         _Sheen ("Soft sheen", Range(0, 1)) = 0.2

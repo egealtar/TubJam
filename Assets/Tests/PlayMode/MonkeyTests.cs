@@ -13,7 +13,7 @@ using Random = System.Random;
 
 namespace Ducks.PlayTests
 {
-    /// <summary>Two fingers press everything they find for some minutes, with frames of every length.</summary>
+    /// <summary>Taps random targets with two fingers while the frame time varies.</summary>
     public class MonkeyTests : GameTest
     {
         private const int Frames = 6000;

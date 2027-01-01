@@ -16,7 +16,7 @@ namespace Ducks.Rules
         public CellKind Kind;
         public DuckColor Color;
 
-        // Foam goes when a duck next to it leaves, ice loses one with every match.
+        // Foam is gone when a duck next to it leaves. Ice loses one layer with every match.
         public bool Foam;
 
         public int Ice;

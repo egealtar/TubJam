@@ -13,7 +13,7 @@ namespace Ducks.UI
 
         private Coroutine _moving;
 
-        // A popup that still moves takes no taps, but its buttons keep their color.
+        // Buttons ignore taps while their popup moves, but keep their normal color.
         protected override void DoStateTransition(SelectionState state, bool instant)
         {
             if (state == SelectionState.Disabled && interactable) state = SelectionState.Normal;

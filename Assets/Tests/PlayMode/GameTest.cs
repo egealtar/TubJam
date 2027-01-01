@@ -25,6 +25,8 @@ namespace Ducks.PlayTests
     {
         private const float LongestWipe = 1.2f;
         private const float LongestEnd = 12f;
+        // Messages of the editor that have nothing to do with the game.
+        private static readonly string[] NotTheGame = { "Default audio device was changed", "Unable to list connected devices" };
 
         private static readonly string[] SaveFiles = { "save.json", "save.json.old", "save.json.new" };
 
@@ -156,7 +158,7 @@ namespace Ducks.PlayTests
         protected Vector2 PlaceOf(int cell, Vector2 beside = default) =>
             Camera.main.WorldToScreenPoint(Board.PlaceOf(cell) + new Vector3(beside.x, 0.45f, beside.y));
 
-        // From Android 13 on the key goes down and up in one moment, older phones hold it.
+        // Android 13 and newer send down and up in the same frame, older versions hold the key.
         protected IEnumerator PressBack(bool held)
         {
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(Key.Escape));
@@ -209,7 +211,8 @@ namespace Ducks.PlayTests
 
         private void Listen(string message, string trace, LogType type)
         {
-            if (type != LogType.Log) _complaints.Add(type + ": " + message + "\n" + trace);
+            if (type == LogType.Log || NotTheGame.Any(message.StartsWith)) return;
+            _complaints.Add(type + ": " + message + "\n" + trace);
         }
 
         private void Check()

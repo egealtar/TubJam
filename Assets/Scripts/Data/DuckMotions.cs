@@ -7,13 +7,13 @@ namespace Ducks.Data
     public class DuckMotion
     {
         [Min(0.01f)] public float Duration = 0.3f;
-        [Tooltip("Height above its place, in cells.")]
+        [Tooltip("Jump height in cells.")]
         public AnimationCurve Height = AnimationCurve.Constant(0, 1, 0);
-        [Tooltip("Above 0 tall and thin, below 0 flat and wide.")]
+        [Tooltip("Squash and stretch: above 0 tall and thin, below 0 flat and wide.")]
         public AnimationCurve Stretch = AnimationCurve.Constant(0, 1, 0);
-        [Tooltip("Turn to the side in degrees.")]
+        [Tooltip("Yaw in degrees.")]
         public AnimationCurve Turn = AnimationCurve.Constant(0, 1, 0);
-        [Tooltip("Lean to the side in degrees.")]
+        [Tooltip("Roll in degrees.")]
         public AnimationCurve Lean = AnimationCurve.Constant(0, 1, 0);
     }
 
@@ -27,7 +27,8 @@ namespace Ducks.Data
         public DuckMotion Crouch;
         public DuckMotion Squeeze;
         public DuckMotion Hint;
-        public DuckMotion Sob;
+        public DuckMotion Sad;
+        public DuckMotion Shiver;
         public DuckMotion Bob;
     }
 }

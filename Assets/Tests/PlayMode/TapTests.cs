@@ -161,6 +161,63 @@ namespace Ducks.PlayTests
             Assert.IsTrue(duck.InTray);
         }
 
+        [UnityTest]
+        public IEnumerator TheLastPlaceRaisesAnAlarmUntilThereIsRoom()
+        {
+            yield return StartIn(17);
+            int alarms = 0;
+            Tray.Alarmed += () => alarms++;
+            while (Round.Tray.Count < Round.TraySize - 1)
+            {
+                Assert.AreEqual(0, alarms);
+                TapCell(BadMove());
+                yield return Until(() => IsCalm, "calm");
+            }
+            Assert.AreEqual(1, alarms);
+            Assert.IsTrue(Alarm.isEmitting);
+
+            yield return Tap("Undo");
+            yield return Until(() => CanPlay && IsCalm, "the helper");
+            Assert.IsFalse(Alarm.isEmitting);
+            TapCell(BadMove());
+            yield return Until(() => IsCalm, "calm");
+            Assert.AreEqual(2, alarms);
+
+            yield return FillTheTray();
+            yield return Until(() => Ui.HasPopup, "the end");
+            Assert.AreEqual(2, alarms);
+            Assert.IsFalse(Alarm.isEmitting);
+        }
+
+        [UnityTest]
+        public IEnumerator OnlyFreeWaterRipples()
+        {
+            yield return StartIn(11);
+            int ripples = 0;
+            UnityEngine.Object.FindFirstObjectByType<VfxPool>().Played += effect => ripples += effect == Effect.Ripple ? 1 : 0;
+            int cell = GoodMove();
+            TapCell(cell);
+            yield return Until(() => IsCalm, "calm");
+            Assert.AreEqual(0, ripples);
+
+            TapWorld(Board.PlaceOf(cell));
+            yield return Frame();
+            Assert.AreEqual(1, ripples);
+            TapWorld(Tray.PlaceAt(5));
+            TapWorld(new Vector3(0f, 0f, -4f));
+            yield return Frame();
+            Assert.AreEqual(1, ripples);
+        }
+
+        private ParticleSystem Alarm => Read<ParticleSystem>(Tray, "alarm");
+
+        private static void TapWorld(Vector3 place)
+        {
+            var finger = new Finger();
+            finger.Press(Camera.main.WorldToScreenPoint(place));
+            finger.Release();
+        }
+
         private IEnumerator StartIn(int level)
         {
             yield return StartWith(new SaveData { Level = Math.Max(level, 12), RunningLevel = level, Coins = 100, Helpers = new[] { 3, 3, 3 }, LessonsSeen = 99 });

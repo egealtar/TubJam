@@ -2,75 +2,55 @@ using UnityEngine;
 
 namespace Ducks.Gameplay
 {
-    /// <summary>Stretches the tub like a nine slice picture: the corners keep their shape and move apart.</summary>
+    /// <summary>Stretches the tub like a nine-slice sprite: the corners keep their shape and move apart.</summary>
     public class TubView : MonoBehaviour
     {
         private const float ModelSize = 5f;
-        private const float Front = -2.6f;
-        private const float Corner = 1.05f;
-        private const float SideRoom = 0.35f;
-        private const float BackRoom = 0.66f;
-        private const float FarthestSide = 2.8f;
-        private const float Rim = 0.64f;
+        private const float CornerRadius = 0.8f;
+        private const float Front = -1.125f;
+        private const float SideRoom = 0.2f;
+        private const float BackRoom = 1.325f;
 
         private static readonly int SizeId = Shader.PropertyToID("_Size");
         private static readonly int OffsetId = Shader.PropertyToID("_Offset");
 
-        [Tooltip("Meshes that stretch: tub, its shadow, the floor of the tub, the water.")]
+        [Tooltip("Meshes that are stretched: tub, shadow, floor of the tub, water surface.")]
         [SerializeField] private MeshFilter[] parts;
-        [Tooltip("The two that draw tiles and foam along the edge.")]
+        [Tooltip("Floor of the tub and water surface. Their shaders need the size of the tub.")]
         [SerializeField] private MeshRenderer[] water;
-        [SerializeField] private Transform backMiddle;
-        [SerializeField] private Transform backLeft;
-        [SerializeField] private Transform backRight;
-        [SerializeField] private Transform left;
-        [SerializeField] private Transform right;
-        [SerializeField] private Renderer[] thingsAround;
+        [SerializeField] private Transform tap;
 
         private Vector3[][] _shapes;
         private Mesh[] _meshes;
+        private float _halfWidth;
 
         public float Back { get; private set; }
-        public float OuterWidth { get; private set; }
+        public Vector3 Middle => new Vector3(0f, 0f, (Back + Front) / 2f);
 
         public void Fit(int columns, int rows)
         {
             float width = columns + SideRoom;
-            OuterWidth = width + 2f * Rim;
+            _halfWidth = width / 2f;
             Back = rows - 1 + BackRoom;
             float depth = Back - Front;
-            float center = (Back + Front) / 2f;
 
             if (_meshes == null) CopyMeshes();
             for (int i = 0; i < parts.Length; i++)
             {
                 Stretch(i, (width - ModelSize) / 2f, (depth - ModelSize) / 2f);
                 Vector3 place = parts[i].transform.localPosition;
-                parts[i].transform.localPosition = new Vector3(place.x, place.y, center);
+                parts[i].transform.localPosition = new Vector3(place.x, place.y, (Back + Front) / 2f);
             }
 
             var block = new MaterialPropertyBlock();
-            block.SetVector(SizeId, new Vector4(width, depth, Corner, 0f));
+            block.SetVector(SizeId, new Vector4(width, depth, CornerRadius, 0f));
             block.SetVector(OffsetId, new Vector4(columns % 2 * 0.5f, 0.5f, 0f, 0f));
             foreach (MeshRenderer part in water) part.SetPropertyBlock(block);
 
-            backMiddle.localPosition = new Vector3(0f, 0f, Back);
-            float side = Mathf.Min(width / 2f, FarthestSide);
-            backLeft.localPosition = new Vector3(-side, 0f, Back);
-            backRight.localPosition = new Vector3(side, 0f, Back);
-            left.localPosition = new Vector3(-width / 2f, 0f, 0f);
-            right.localPosition = new Vector3(width / 2f, 0f, 0f);
+            tap.localPosition = Vector3.forward * Back;
         }
 
-        public void HideCutThings(Camera view, float bottom, float top)
-        {
-            foreach (Renderer thing in thingsAround)
-            {
-                Vector3 low = view.WorldToViewportPoint(thing.bounds.min);
-                Vector3 high = view.WorldToViewportPoint(thing.bounds.max);
-                thing.enabled = low.x > 0f && high.x < 1f && low.y > bottom && high.y < top;
-            }
-        }
+        public bool HasWaterAt(Vector3 point) => Mathf.Abs(point.x) < _halfWidth && point.z > Front && point.z < Back;
 
         private void CopyMeshes()
         {

@@ -4,7 +4,7 @@ namespace Ducks.Rules
 {
     public static class Bot
     {
-        // With a random and a slip above 0 it plays like a person who overlooks things.
+        // With a slip above 0 it sometimes overlooks the best move, like a casual player.
         public static int Pick(Round round, Random random = null, double slip = 0)
         {
             int best = -1;

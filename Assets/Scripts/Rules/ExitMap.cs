@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Ducks.Rules
 {
-    /// <summary>One breadth first search from the front edge tells for all ducks at once which of them are free.</summary>
+    /// <summary>Breadth first search from the front edge. One pass finds every duck with a free path.</summary>
     public class ExitMap
     {
         private const int Closed = int.MaxValue;

@@ -8,15 +8,18 @@ namespace Ducks.UI
     public class MessagePopup : Popup
     {
         private const float CoinDelay = 0.6f;
+        private const float OffAlpha = 0.45f;
 
         [SerializeField] private TMP_Text title;
         [SerializeField] private TMP_Text text;
         [SerializeField] private Image picture;
         [SerializeField] private Button mainButton;
         [SerializeField] private TMP_Text mainLabel;
+        [Tooltip("Label and price on the main button. Optional.")]
+        [SerializeField] private CanvasGroup priceRow;
         [SerializeField] private Button secondButton;
         [SerializeField] private CoinCounter coins;
-        [Tooltip("Shows how many coins were won. May be empty.")]
+        [Tooltip("Coins won in this level. Optional.")]
         [SerializeField] private TMP_Text gain;
 
         public event Action Accepted;
@@ -50,6 +53,7 @@ namespace Ducks.UI
         {
             mainLabel.text = label;
             mainButton.interactable = possible;
+            if (priceRow != null) priceRow.alpha = possible ? 1f : OffAlpha;
         }
     }
 }

@@ -11,9 +11,13 @@ namespace Ducks.Audio
     public class Feedback : MonoBehaviour
     {
         private const float ShakeGap = 0.06f;
+        private const float ChainGap = 3f;
 
-        // Three ducks of one color land as do, mi, sol.
+        // Pitch of the first, second and third duck of a color: C, E, G.
         private static readonly float[] Chord = { 1f, 1.26f, 1.5f };
+
+        // Pitch of matches in quick succession, up to a fifth.
+        private static readonly float[] Scale = { 1f, 1.122f, 1.26f, 1.335f, 1.5f };
 
         [SerializeField] private SoundPlayer sounds;
         [SerializeField] private BoardController board;
@@ -24,16 +28,20 @@ namespace Ducks.Audio
 
         private bool _shakes;
         private float _lastShake;
+        private int _step;
+        private float _lastBurst;
 
         public void Setup()
         {
             effects.Played += OnEffect;
             tray.Landed += sameColor => sounds.Play(Sound.Land, Chord[(sameColor - 1) % Chord.Length]);
+            tray.Alarmed += () => Answer(Sound.Alarm, Shake.Medium);
             board.Refused += () => Answer(Sound.Refuse, Shake.Light);
             board.DuckWoke += () => sounds.Play(Sound.Wake, Random.Range(0.85f, 1.2f));
             board.DuckPoured += () => sounds.Play(Sound.Pour);
+            board.Lost += () => Announce(Sound.Lose);
             helpers.Started += OnHelper;
-            ui.Hud.Progress.StarArrived += () => sounds.Play(Sound.Star);
+            ui.Hud.Progress.BubbleArrived += () => sounds.Play(Sound.Collect, Scale[_step]);
             ui.Home.DuckTapped += () => Answer(Sound.Squeak, Shake.Light, Random.Range(0.85f, 1.2f));
             ui.PopupOpened += () => sounds.Play(Sound.Popup);
             ui.WipeStarted += () => sounds.Play(Sound.Curtain);
@@ -57,14 +65,21 @@ namespace Ducks.Audio
             switch (effect)
             {
                 case Effect.Splash: Answer(Sound.Splash, Shake.Light, Random.Range(0.9f, 1.1f)); break;
-                case Effect.Match: Answer(Sound.Burst, Shake.Medium); break;
+                case Effect.Match: Answer(Sound.Burst, Shake.Medium, NextStep()); break;
                 case Effect.Foam: Answer(Sound.Foam, Shake.Light); break;
                 case Effect.IceCrack: Answer(Sound.IceCrack, Shake.Light); break;
                 case Effect.IceBreak: Answer(Sound.IceBreak, Shake.Medium); break;
                 case Effect.Net: sounds.Play(Sound.Net); break;
-                case Effect.Win: Celebrate(Sound.Win); break;
-                case Effect.Tears: Celebrate(Sound.Lose); break;
+                case Effect.Ripple: sounds.Play(Sound.Drip, Random.Range(0.85f, 1.2f)); break;
+                case Effect.Win: Announce(Sound.Win); break;
             }
+        }
+
+        private float NextStep()
+        {
+            _step = Time.time < _lastBurst + ChainGap ? Mathf.Min(_step + 1, Scale.Length - 1) : 0;
+            _lastBurst = Time.time;
+            return Scale[_step];
         }
 
         private void OnHelper(Helper helper)
@@ -73,7 +88,7 @@ namespace Ducks.Audio
             if (helper == Helper.Shuffle) sounds.Play(Sound.Shuffle);
         }
 
-        private void Celebrate(Sound sound)
+        private void Announce(Sound sound)
         {
             sounds.PlayJingle(sound);
             ShakePhone(Shake.Heavy);

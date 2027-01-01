@@ -2,7 +2,7 @@ Shader "Ducks/Ripple"
 {
     Properties
     {
-        _Color ("Colour", Color) = (1, 1, 1, 0.5)
+        _Color ("Color", Color) = (1, 1, 1, 0.5)
         _Rings ("Inner radius, spread, speed, thickness", Vector) = (0.62, 0.3, 0.45, 0.05)
     }
     SubShader

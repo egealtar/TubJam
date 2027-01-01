@@ -3,7 +3,7 @@ Shader "Ducks/Baked"
     Properties
     {
         [NoScaleOffset] _MainTex ("Picture", 2D) = "white" {}
-        _Color ("Colour", Color) = (1, 1, 1, 1)
+        _Color ("Color", Color) = (1, 1, 1, 1)
         _Tiling ("Tiles per unit, 0 uses the mesh", Vector) = (0, 0, 0, 0)
     }
     SubShader

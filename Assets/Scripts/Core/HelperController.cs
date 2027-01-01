@@ -55,7 +55,7 @@ namespace Ducks.Core
             else OpenShop(helper);
         }
 
-        // Waits before and after, so that no duck and no star in the air gets lost.
+        // Running animations have to finish before the net starts and before the next tap.
         private IEnumerator UseRoutine(Helper helper)
         {
             _state.Current = GameState.Helping;
@@ -102,7 +102,7 @@ namespace Ducks.Core
         {
             _wanted = helper;
             HelperInfo info = config.Helpers[(int)helper];
-            ui.Shop.Fill(config.HelpersPerPack + " x " + helper, info.Text);
+            ui.Shop.Fill(helper.ToString(), info.Text);
             ui.Shop.SetPicture(info.Picture);
             ui.Shop.SetMain(config.PackPrice.ToString(), _save.Coins >= config.PackPrice);
             ui.Shop.ShowCoins(_save.Coins, _save.Coins);
@@ -122,7 +122,7 @@ namespace Ducks.Core
         {
             for (int i = 0; i < config.Helpers.Length; i++)
                 ui.Hud.Button((Helper)i).Show(_save.Helpers[i], config.Helpers[i].Level, config.HasHelper((Helper)i, _save.Level));
-            ui.Hud.ShowMat(config.HasHelper(Helper.Undo, _save.Level));
+            ui.Hud.ShowHelpers(config.HasHelper(Helper.Undo, _save.Level));
         }
     }
 }

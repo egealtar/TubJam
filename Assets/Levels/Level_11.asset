@@ -12,45 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99668800a7171134c95686da4d3bdd78, type: 3}
   m_Name: Level_11
   m_EditorClassIdentifier: 
-  width: 7
-  height: 3
+  width: 6
+  height: 4
   cells:
-  - Kind: 0
-    Color: 0
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 0
-    Color: 0
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 3
-    Color: 0
-    Foam: 0
-    Ice: 0
-    Queue: 00000000000000000000000000000000
-  - Kind: 0
-    Color: 0
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 3
-    Color: 0
-    Foam: 0
-    Ice: 0
-    Queue: 03000000020000000100000001000000
-  - Kind: 0
-    Color: 0
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 0
-    Color: 0
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 0
+  - Kind: 1
     Color: 0
     Foam: 0
     Ice: 0
@@ -61,12 +26,72 @@ MonoBehaviour:
     Ice: 0
     Queue: 
   - Kind: 1
+    Color: 2
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 1
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 2
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 1
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 3
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 0300000002000000
+  - Kind: 1
+    Color: 1
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 3
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 0300000003000000
+  - Kind: 1
     Color: 3
     Foam: 0
     Ice: 0
     Queue: 
   - Kind: 1
-    Color: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 3
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 0
     Foam: 0
     Ice: 0
     Queue: 
@@ -85,33 +110,23 @@ MonoBehaviour:
     Foam: 0
     Ice: 0
     Queue: 
-  - Kind: 0
+  - Kind: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
+    Color: 0
+    Foam: 0
+    Ice: 0
+    Queue: 
+  - Kind: 1
     Color: 0
     Foam: 0
     Ice: 0
     Queue: 
   - Kind: 1
     Color: 1
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 0
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 0
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 2
-    Foam: 0
-    Ice: 0
-    Queue: 
-  - Kind: 1
-    Color: 2
     Foam: 0
     Ice: 0
     Queue: 

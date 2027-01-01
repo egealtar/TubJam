@@ -11,12 +11,12 @@ namespace Ducks.Core
     {
         private const int SearchTries = 2000;
         private const float HintPause = 3f;
-        private const float FingerHeight = 0.35f;
+        private const float MarkerHeight = 0.35f;
 
         [SerializeField] private GameConfig config;
         [SerializeField] private BoardController board;
         [SerializeField] private UIManager ui;
-        [SerializeField] private HandView hand;
+        [SerializeField] private TapMarker marker;
         [SerializeField] private TipView tip;
 
         private Round _round;
@@ -33,13 +33,14 @@ namespace Ducks.Core
             _round = round;
             _tips = lesson?.Tips;
             _tap = round.Log.Count;
+            _idle = 0f;
         }
 
         public void Stop()
         {
             _round = null;
             _pointing = false;
-            hand.Hide();
+            marker.Hide();
             tip.Hide();
         }
 
@@ -48,7 +49,7 @@ namespace Ducks.Core
             _tap++;
             _idle = 0f;
             _pointing = false;
-            hand.Hide();
+            marker.Hide();
             tip.Hide();
         }
 
@@ -68,7 +69,7 @@ namespace Ducks.Core
         {
             _pointing = true;
             tip.Show(_tips[_tap]);
-            hand.PointAt(board.PlaceOf(BestMove()) + Vector3.up * FingerHeight);
+            marker.PointAt(board.PlaceOf(BestMove()) + Vector3.up * MarkerHeight);
         }
 
         private int BestMove()

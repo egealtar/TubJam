@@ -5,19 +5,20 @@ using UnityEngine;
 
 namespace Ducks.UI
 {
+    /// <summary>A shower curtain that closes over the screen while the scene behind it changes.</summary>
     public class Curtain : MonoBehaviour
     {
-        private const float RiseTime = 0.38f;
-        private const float LeaveTime = 0.42f;
+        private const float CloseTime = 0.38f;
+        private const float OpenTime = 0.42f;
 
-        [SerializeField] private RectTransform foam;
+        [SerializeField] private RectTransform left;
+        [SerializeField] private RectTransform right;
+        [SerializeField] private CanvasGroup logo;
 
         public bool IsMoving { get; private set; }
 
-        private float Way => ((RectTransform)transform).rect.height / 2f + foam.rect.height / 2f;
-
-        // The closed curtain looks like the launch screen.
-        public void Lift() => Begin(LeaveRoutine());
+        // The closed curtain is identical to the launch screen.
+        public void Lift() => Begin(OpenRoutine());
 
         public void Wipe(Action change) => Begin(WipeRoutine(change));
 
@@ -30,19 +31,25 @@ namespace Ducks.UI
 
         private IEnumerator WipeRoutine(Action change)
         {
-            float way = Way;
-            yield return Tweener.Run(RiseTime, Easing.OutQuad, t => foam.anchoredPosition = Vector2.up * Mathf.Lerp(-way, 0f, t));
+            yield return Tweener.Run(CloseTime, Easing.OutQuad, Show);
             change();
-            yield return LeaveRoutine();
+            yield return OpenRoutine();
         }
 
-        private IEnumerator LeaveRoutine()
+        private IEnumerator OpenRoutine()
         {
-            float way = Way;
+            Show(1f);
             yield return null;
-            yield return Tweener.Run(LeaveTime, Easing.InQuad, t => foam.anchoredPosition = Vector2.up * Mathf.Lerp(0f, way, t));
+            yield return Tweener.Run(OpenTime, Easing.InQuad, t => Show(1f - t));
             IsMoving = false;
             gameObject.SetActive(false);
+        }
+
+        // Squeezing the two halves sideways gathers the folds of the cloth.
+        private void Show(float closed)
+        {
+            left.localScale = right.localScale = new Vector3(closed, 1f, 1f);
+            logo.alpha = Mathf.InverseLerp(0.75f, 1f, closed);
         }
     }
 }

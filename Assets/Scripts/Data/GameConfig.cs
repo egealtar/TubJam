@@ -8,7 +8,7 @@ namespace Ducks.Data
     {
         [Tooltip("Number of the level, the first one is 1.")]
         public int Level;
-        [Tooltip("No picture: no popup.")]
+        [Tooltip("Leave empty for a lesson without a popup.")]
         public Sprite Picture;
         public string Title;
         public string Text;
@@ -18,7 +18,7 @@ namespace Ducks.Data
     [Serializable]
     public class HelperInfo
     {
-        [Tooltip("Number of the level that brings this helper.")]
+        [Tooltip("Number of the level that unlocks this helper.")]
         public int Level;
         public Sprite Picture;
         public string Text;
@@ -35,21 +35,24 @@ namespace Ducks.Data
         public float SwimSpeed = 15f;
         public float LeapDuration = 0.30f;
         public float LeapHeight = 1.1f;
-        [Tooltip("How long the wave of waking ducks needs for one cell.")]
+        [Tooltip("Delay per cell when ducks with a free path wake up.")]
         public float WakeDelay = 0.05f;
-        [Tooltip("When the front row bobs after the foam begins to leave.")]
+        [Tooltip("Delay of the front row's bob after the curtain starts to open.")]
         public float GreetDelay = 0.30f;
+
+        [Tooltip("Scale of a duck in the tray, 1 on the board.")]
+        public float TrayDuckSize = 0.83f;
 
         [Header("Match")]
         public float CrouchDuration = 0.10f;
         public float GatherDuration = 0.20f;
         public float GatherHeight = 1.7f;
-        [Tooltip("How long a trio in the net flies.")]
+        [Tooltip("Flight time of the three ducks caught by the net.")]
         public float NetDuration = 0.42f;
         public float SqueezeDuration = 0.10f;
-        [Tooltip("How long the empty places can be seen before the others move up.")]
+        [Tooltip("Pause before the remaining ducks close the gap.")]
         public float CloseDelay = 0.16f;
-        [Tooltip("How hard the ducks in the tray are pulled to their place, and how fast they calm down.")]
+        [Tooltip("Stiffness and damping of the spring that holds the ducks in the tray.")]
         public float TraySpring = 260f;
         public float TrayDamping = 17f;
 
@@ -64,7 +67,7 @@ namespace Ducks.Data
         public int CoinsPerWin = 30;
 
         [Header("Hint")]
-        [Tooltip("Seconds without a tap until a good duck shows itself.")]
+        [Tooltip("Seconds without a tap before a hint is shown.")]
         public float HintDelay = 7f;
 
         public Lesson LessonOf(int level)

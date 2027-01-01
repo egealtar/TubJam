@@ -107,7 +107,7 @@ namespace Ducks.Tests
             }
         }
 
-        // A slow and simple second opinion.
+        // Simple reference implementation to compare with.
         private static void CheckFreeDucks(Round round)
         {
             for (int cell = 0; cell < round.Board.Cells.Length; cell++)

@@ -55,38 +55,39 @@ MonoBehaviour:
   - Level: 3
     Picture: {fileID: 21300000, guid: 48b1e53bb8ace49d09dbaaf49b9fae7d, type: 3}
     Title: Undo
-    Text: Takes back your last tap. Three for you!
+    Text: Takes back your last tap. You have three to start with.
     Tips: []
   - Level: 6
     Picture: {fileID: 21300000, guid: cce74faf5350c4f418a1eaab8acf2bfb, type: 3}
     Title: Foam
-    Text: The foam comes off when a duck next to it swims away.
+    Text: The foam comes off when a duck next to it leaves.
     Tips: []
   - Level: 8
     Picture: {fileID: 21300000, guid: e2fd5f1b4faff40ce8ec827cdbb5d256, type: 3}
     Title: Shuffle
-    Text: Gives the ducks in the tub new places. Three for you!
+    Text: Moves the ducks to new places. You have three to start with.
     Tips: []
   - Level: 11
     Picture: {fileID: 21300000, guid: 965a4f8d05f2d43d0b2a4aee920ae969, type: 3}
     Title: Bucket
-    Text: It pours the next duck when the place in front of it is free.
+    Text: The next duck comes out when the place in front is free.
     Tips: []
   - Level: 13
     Picture: {fileID: 21300000, guid: 0f159b109e64a42d68ce52a30c01a3ce, type: 3}
     Title: Net
-    Text: Catches three ducks of one color. Three for you!
+    Text: Takes three ducks of one color. You have three to start with.
     Tips: []
   - Level: 16
     Picture: {fileID: 21300000, guid: f3b541888b96e4665bdf3ca2b6247d84, type: 3}
     Title: Ice
-    Text: The ice melts a little with every match.
+    Text: Every match melts the ice a little.
     Tips: []
   SwimSpeed: 15
   LeapDuration: 0.3
   LeapHeight: 1.1
   WakeDelay: 0.05
   GreetDelay: 0.3
+  TrayDuckSize: 0.83
   CrouchDuration: 0.1
   GatherDuration: 0.2
   GatherHeight: 1.25
@@ -101,10 +102,10 @@ MonoBehaviour:
     Text: Takes back your last tap.
   - Level: 8
     Picture: {fileID: 21300000, guid: e2fd5f1b4faff40ce8ec827cdbb5d256, type: 3}
-    Text: Gives the ducks in the tub new places.
+    Text: Moves the ducks to new places.
   - Level: 13
     Picture: {fileID: 21300000, guid: 0f159b109e64a42d68ce52a30c01a3ce, type: 3}
-    Text: Catches three ducks of one color.
+    Text: Takes three ducks of one color.
   HelpersAtStart: 3
   HelpersPerPack: 3
   PackPrice: 120

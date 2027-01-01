@@ -13,7 +13,7 @@ namespace Ducks.UI
         private const float SmallSize = 0.7f;
 
         [SerializeField] private Transform window;
-        [Tooltip("What the back button of the phone presses.")]
+        [Tooltip("Pressed by the back key on Android.")]
         [SerializeField] private Button backButton;
 
         private CanvasGroup _group;
