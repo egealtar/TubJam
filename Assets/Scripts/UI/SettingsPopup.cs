@@ -16,6 +16,7 @@ namespace Ducks.UI
         [SerializeField] private Button homeButton;
         [SerializeField] private Button restartButton;
         [SerializeField] private GameObject levelButtons;
+        [SerializeField] private WebLink privacyPolicy;
 
         public event Action Closed;
         public event Action HomePressed;
@@ -45,6 +46,7 @@ namespace Ducks.UI
             title.text = inLevel ? "Paused" : "Settings";
             levelButtons.SetActive(inLevel);
             closeButton.gameObject.SetActive(!inLevel);
+            privacyPolicy.gameObject.SetActive(!inLevel);
         }
     }
 }

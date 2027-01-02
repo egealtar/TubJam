@@ -34,6 +34,7 @@ namespace Ducks.PlayTests
             yield return Tap("Settings");
             Assert.AreSame(Ui.Settings, Open);
             Assert.IsNull(Find("Restart"), "no level buttons at home");
+            Assert.IsNotNull(Ui.Settings.GetComponentInChildren<WebLink>(), "the privacy policy at home");
             float small = WindowHeight;
             yield return Tap("Close");
             Assert.IsNull(Open);
@@ -51,9 +52,35 @@ namespace Ducks.PlayTests
             yield return Until(() => Find("Restart") != null, "the level buttons", 2f);
             Assert.Less(small, WindowHeight, "the window is as tall as its rows");
             Assert.IsNull(Find("Close"), "a level is left or resumed");
+            Assert.IsNull(Ui.Settings.GetComponentInChildren<WebLink>(), "no privacy policy in a level");
             yield return Tap("Resume");
             Assert.IsNull(Open);
             Assert.IsTrue(CanPlay);
+        }
+
+        [UnityTest]
+        public IEnumerator ASlowPressOnTheEdgeCounts()
+        {
+            yield return StartWith(At(4));
+            foreach (string name in new[] { "Levels", "Close", "Settings", "Close" })
+            {
+                yield return Until(() => Find(name) != null && Finger.Reaches(Find(name)), "the button " + name, 2f);
+                yield return Wait(0.5f);
+                Button button = Find(name);
+                Popup before = Open;
+                var finger = new Finger();
+                finger.Press(EdgeOf(button));
+                yield return Until(() => button.transform.localScale.x < 0.925f, "the small button", 2f);
+                finger.Release();
+                Assert.AreNotSame(before, Open, "a slow press on the edge of " + name);
+            }
+        }
+
+        private static Vector2 EdgeOf(Button button)
+        {
+            Rect rect = button.targetGraphic.rectTransform.rect;
+            var edge = new Vector2(rect.xMax - button.targetGraphic.raycastPadding.z - 2f, rect.center.y);
+            return Camera.main.WorldToScreenPoint(button.transform.TransformPoint(edge));
         }
 
         private float WindowHeight => ((RectTransform)Ui.Settings.transform.Find("Window")).rect.height;

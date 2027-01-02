@@ -53,6 +53,9 @@ namespace Ducks.Core
             feedback.Apply(_save);
             Listen();
 
+            // Made behind the closed curtain. 30 buttons at once would stutter when the popup opens.
+            ui.Levels.Fill(config.Levels.Length, _save.Level);
+
             if (_save.RunningLevel != SaveData.NoLevel && !_save.AtHome) OpenLevel(_save.RunningLevel);
             else if (_save.Level == 0) OpenLevel(0);
             else OpenHome();

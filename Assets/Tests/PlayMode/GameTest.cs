@@ -110,6 +110,8 @@ namespace Ducks.PlayTests
             Tray = Object.FindFirstObjectByType<SlotController>();
             Ui = Object.FindFirstObjectByType<UIManager>();
             _popups = Object.FindObjectsByType<Popup>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            // The browser stays closed during the tests.
+            foreach (WebLink link in Object.FindObjectsByType<WebLink>(FindObjectsInactive.Include, FindObjectsSortMode.None)) link.GetComponent<Button>().interactable = false;
             _wipeTime = 0f;
             _endTime = 0f;
             yield return null;
